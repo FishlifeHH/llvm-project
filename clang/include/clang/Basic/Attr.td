@@ -18,6 +18,7 @@ def DocCatField : DocumentationCategory<"Field Attributes">;
 def DocCatType : DocumentationCategory<"Type Attributes">;
 def DocCatStmt : DocumentationCategory<"Statement Attributes">;
 def DocCatDecl : DocumentationCategory<"Declaration Attributes">;
+def DocMyTest : DocumentationCategory<"MyTest">;
 
 // This category is for attributes which have not yet been properly documented,
 // but should be.
@@ -159,6 +160,19 @@ def NonTLSGlobalVar : SubsetSubject<Var,
                              [{S->hasGlobalStorage() &&
                                S->getTLSKind() == 0}],
                              "non-TLS global variables">;
+
+// Custom subjects for pointer and reference variables
+def PointerVar : SubsetSubject<Var,
+                              [{S->getType()->isPointerType()}],
+                              "pointer variables">;
+
+def ReferenceVar : SubsetSubject<Var,
+                                [{S->getType()->isReferenceType()}],
+                                "reference variables">;
+
+def PointerOrReferenceVar : SubsetSubject<Var,
+                                         [{S->getType()->isPointerType() || S->getType()->isReferenceType()}],
+                                         "pointer or reference variables">;
 
 def InlineFunction : SubsetSubject<Function,
                              [{S->isInlineSpecified()}], "inline functions">;
@@ -5308,4 +5322,11 @@ def NonString : InheritableAttr {
   let Spellings = [GCC<"nonstring">];
   let Subjects = SubjectList<[Var, Field]>;
   let Documentation = [NonStringDocs];
+}
+
+def Remoteable : Attr {
+  let Spellings = [GCC<"rem">];
+  let Subjects = SubjectList<[PointerOrReferenceVar], ErrorDiag>;
+  let Documentation = [RemoteableDocs];
+  let SimpleHandler = 1;
 }

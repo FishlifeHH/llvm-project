@@ -1,0 +1,10 @@
+// Test that 'rem' attribute works with different variable types
+// RUN: %clang_cc1 -fsyntax-only %S/Inputs/mytest.cpp
+
+// Test error cases - 'rem' should not work with functions
+// RUN: not %clang_cc1 -fsyntax-only %S/Inputs/error_test.cpp 2>&1 | FileCheck %s
+// CHECK: error: 'rem' attribute only applies to pointer or reference variables
+// CHECK: error: 'rem' attribute only applies to pointer or reference variables
+// CHECK: error: 'rem' attribute only applies to pointer or reference variables
+// CHECK: error: 'rem' attribute only applies to pointer or reference variables
+// CHECK: error: 'rem' attribute only applies to pointer or reference variables
