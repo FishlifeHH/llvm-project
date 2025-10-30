@@ -9427,3 +9427,10 @@ silence diagnostics with code like:
   __attribute__((nonstring)) char NotAStr[3] = "foo"; // Not diagnosed
   }];
 }
+
+def RemoteableDocs : Documentation {
+  let Category = DocMyTest;
+  let Content = [{
+    test
+  }];
+}
